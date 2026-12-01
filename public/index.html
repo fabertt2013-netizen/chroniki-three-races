@@ -2717,7 +2717,7 @@ loop=function(){const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;cons
  const r=_lp.apply(this,arguments);
  try{if(P&&!over&&h0!=null&&P.hp<h0){let red=0;if(P.k=='lizard')red+=.12;if(P.k=='dragon')red+=.1;if(myb.t>0)red+=myb.red;if(red>0)P.hp+=(h0-P.hp)*Math.min(.8,red)}}catch(e){}
  return r};
-function step(dt){gt+=dt;if(rcd>0)rcd-=dt;if(myb.t>0)myb.t-=dt;
+function step(dt){gt+=dt;const pu=player&&player.userData,moving=!!(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD);if(pu&&pu.raceTail){pu.raceTail.rotation.y=Math.sin(gt*(moving?7:1.7))*(moving?.34:.17);pu.raceTail.rotation.x=Math.sin(gt*(moving?5:1.2))*(moving?.12:.05)}if(pu&&pu.rk=='dragon'&&pu.arms){pu.arms[0].rotation.z=Math.sin(gt*2.2)*.025;pu.arms[1].rotation.z=-Math.sin(gt*2.2)*.025}if(rcd>0)rcd-=dt;if(myb.t>0)myb.t-=dt;
  if(window.NEWR[P.k]){if(P.k=='lizard'&&P.hp<P.mhp)P.hp=Math.min(P.mhp,P.hp+P.mhp*.008*dt)}
  const ok=canRaid();document.body.classList.toggle('canraid',ok);if(ok&&!voi&&P.cls=='warrior'&&P.lvl>=35){voi=true;say('⚔️ Ви стали воєводою! Тепер можна сурмити набіг (N).')}
  const p=player.position,W=window.W2,c=W&&W.city?W.city():null;
