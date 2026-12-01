@@ -652,7 +652,7 @@ const mvk=keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD,want=shiftHeld&&n-shiftT>18
 sprint=!!want;if(sprint){P.st-=15*dt;lastU=n;if(Math.random()<dt*14)burst(player.position.clone().setY(.1),0xaa9977,1,1.5,.14,-2,.5)}
 P.r.bs=P.r.bs||P.r.spd;const tg=sprint?1.55:1;if(tg!=cur){P.r.bs*=tg/cur;cur=tg}
 const tf=sprint?68:60;if(Math.abs(camera.fov-tf)>.1){camera.fov+=(tf-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix()}
-if(!sprint&&n-lastU>700)P.st=Math.min(P.mst,P.st+STA[P.k][1]*dt);P.st=Math.max(0,Math.min(P.mst,P.st));
+if(!sprint&&n-lastU>700)P.st=Math.min(P.mst,P.st+(STA[P.k]||STA.human)[1]*dt);P.st=Math.max(0,Math.min(P.mst,P.st));
 if(dod){dod.t+=dt;const pr=Math.min(1,dod.t/dod.dur),s=Math.sin(pr*Math.PI);player.position.addScaledVector(dod.d,14*(1-pr*.5)*dt);player.rotation.x=s;player.scale.y=1-.35*s;burst(player.position.clone().setY(.15),0xb0a080,1,1.5,.13,-2,.45);if(pr>=1){dod=null;player.rotation.x=0;player.scale.y=1}}
 if(leap){leap.t+=dt;const pr=Math.min(1,leap.t/leap.dur);player.position.addScaledVector(leap.d,leap.dist/leap.dur*dt);player.position.y=2.6*Math.sin(pr*Math.PI);inv=Math.max(inv,.2);if(pr>=1){player.position.y=0;landLeap();leap=null}}
 if(spin>0){spin-=dt;P.face+=dt*18}
